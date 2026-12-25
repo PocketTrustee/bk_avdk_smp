@@ -1200,10 +1200,11 @@ bk_err_t rtos_delay_milliseconds( uint32_t num_ms )
     uint32_t ticks;
 
     ticks = num_ms / bk_get_ms_per_tick();
-    if (ticks == 0)
+    if (ticks == 0) {
         ticks = 1;
+    }
 
-	RTOS_ASSERT_INT_ENABLED();
+    RTOS_ASSERT_INT_ENABLED();
 
     vTaskDelay( (portTickType) ticks );
 

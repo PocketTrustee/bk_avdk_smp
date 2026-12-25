@@ -253,10 +253,11 @@ bk_err_t bk_hw_scale_isr_unregister(scale_id_t id)
 bk_err_t bk_hw_scale_int_enable(scale_id_t id, bool en)
 {
 	HW_SCALE_RETURN_ON_NOT_INIT(id);
-    if (id == HW_SCALE0)
-        scale0_hal_int_set(en);
-    else
-        scale1_hal_int_set(en);
+	if (id == HW_SCALE0) {
+		scale0_hal_int_set(en);
+	} else {
+		scale1_hal_int_set(en);
+	}
 	return BK_OK;
 }
 

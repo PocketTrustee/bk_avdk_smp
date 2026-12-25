@@ -176,7 +176,7 @@ int dubhe_sha256_finish_ret( mbedtls_sha256_context *ctx,
 
 #if !defined( MBEDTLS_DEPRECATED_REMOVED )
 int dubhe_sha256_finish( mbedtls_sha256_context *ctx,
-                          unsigned char output[32] )
+                          unsigned char *output )
 {
     return dubhe_sha256_finish_ret( ctx, output );
 }

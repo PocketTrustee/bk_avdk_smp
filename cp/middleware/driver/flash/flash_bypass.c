@@ -13,7 +13,7 @@
 
 #if CONFIG_SOC_BK7236XX
 #define SPI_R_0X2(_id)  (SPI_R_BASE(_id) + 2 * 0x04)
-__attribute__((section(".iram"))) int flash_bypass_op_write(uint8_t *op_code, uint8_t *tx_buf, uint32_t tx_len)
+int flash_bypass_op_write(uint8_t *op_code, uint8_t *tx_buf, uint32_t tx_len)
 {
 	uint32_t reg;
 	uint32_t reg_0x2, reg_ctrl, reg_dat;

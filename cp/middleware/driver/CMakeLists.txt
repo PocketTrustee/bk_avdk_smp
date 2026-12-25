@@ -438,3 +438,8 @@ armino_component_register(SRCS "${srcs}"
 	REQUIRES cm33
 	PRIV_REQUIRES bk_log easy_flash cmsis os_source unity console bk_phy
 )
+
+# Interrupt handlers must not clobber floating-point registers.
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+	set_property(SOURCE "${target}/interrupt.c" APPEND PROPERTY COMPILE_OPTIONS -mgeneral-regs-only)
+endif()
